@@ -5,6 +5,11 @@ services:
       - ENV=prod
       - XFORWARDED_IP_FROM_END=2
       - OWN_HOST
+    logging:
+      # view with `journalctl -t ${COMPOSE_PROJECT_NAME}`
+      driver: journald
+      options:
+        tag: "${COMPOSE_PROJECT_NAME}"
     networks:
       - proxy
       - default
@@ -16,7 +21,6 @@ services:
       - caddy.reverse_proxy.lb_try_interval=500ms
       - caddy.log.output=file /data/${OWN_HOST}.log
       - caddy.log.format=console
-
 networks:
   proxy:
     external: true
